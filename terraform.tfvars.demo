@@ -1,0 +1,36 @@
+# Perfil demo: el más económico para una sustentación de 5-6 horas.
+# Usa us-east-1 (la región del despliegue) y conserva el RDS Proxy del diagrama.
+# Para el perfil completo usa terraform.tfvars.example.
+
+project     = "pedidos"
+environment = "dev"
+aws_region  = "us-east-1"
+azs         = ["us-east-1a", "us-east-1b"]
+
+# Red: un solo NAT Gateway (sin salida redundante por AZ).
+single_nat_gateway = true
+
+# Base de datos: Single-AZ, instancia pequeña y 20 GB.
+db_multi_az          = false
+db_instance_class    = "db.t4g.small"
+db_allocated_storage = 20
+
+# Cache: un nodo pequeño.
+redis_node_type = "cache.t4g.micro"
+redis_num_nodes = 1
+
+# Cómputo: una tarea (el Auto Scaling puede subir hasta 4).
+desired_count = 1
+min_capacity  = 1
+max_capacity  = 4
+
+# Retención corta para el demo.
+log_retention_days    = 7
+backup_retention_days = 7
+
+enable_guardduty = true
+enable_canary    = false
+alert_email      = ""
+
+domain_name    = ""
+hosted_zone_id = ""

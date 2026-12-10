@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars
+
+.build/*.zip
+
+lambda/*/pg8000/
+lambda/*/scramp/
+lambda/*/__pycache__/
+lambda/*/*.dist-info/

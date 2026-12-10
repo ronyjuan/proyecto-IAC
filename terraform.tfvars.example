@@ -1,0 +1,19 @@
+project     = "pedidos"
+environment = "dev"
+aws_region  = "us-east-1"
+azs         = ["us-east-1a", "us-east-1b"]
+
+# Opcional: dominio propio. Si lo dejas vacío, CloudFront usa su dominio.
+domain_name    = ""
+hosted_zone_id = ""
+
+# Correo para las alertas de CloudWatch (requiere confirmación de SNS).
+alert_email = ""
+
+# Imagen real de la API (cuando la publiques en ECR):
+# container_image   = "123456789012.dkr.ecr.us-east-1.amazonaws.com/pedidos-dev/app:latest"
+# container_command = []
+# health_check_path = "/api/health"
+
+enable_guardduty = true
+enable_canary    = false
