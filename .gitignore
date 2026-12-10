@@ -11,3 +11,8 @@ lambda/*/pg8000/
 lambda/*/scramp/
 lambda/*/__pycache__/
 lambda/*/*.dist-info/
+
+tfplan
+lambda/*/asn1crypto/
+lambda/*/dateutil/
+lambda/*/tzdata/
