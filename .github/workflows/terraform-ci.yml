@@ -1,0 +1,49 @@
+name: Integración continua - Terraform
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terraform-aws-pedidos/**"
+      - ".github/workflows/terraform-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "terraform-aws-pedidos/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Formato, validación y sintaxis
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform-aws-pedidos
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Verificar formato
+        run: terraform fmt -check -recursive
+
+      - name: Inicializar providers
+        run: terraform init -backend=false
+
+      - name: Validar configuración
+        run: terraform validate
+
+      - name: Verificar sintaxis de las Lambdas
+        run: python -m compileall -q lambda
