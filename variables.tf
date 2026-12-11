@@ -249,6 +249,18 @@ variable "canary_schedule" {
   default     = "rate(1 minute)"
 }
 
+variable "github_repository" {
+  description = "Repositorio de GitHub que alimenta CodePipeline."
+  type        = string
+  default     = "ronyjuan/proyecto-IAC"
+}
+
+variable "github_branch" {
+  description = "Rama que observa CodePipeline."
+  type        = string
+  default     = "main"
+}
+
 variable "tags" {
   description = "Tags adicionales."
   type        = map(string)

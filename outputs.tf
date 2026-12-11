@@ -88,3 +88,18 @@ output "cluster_name" {
   description = "Nombre del cluster ECS."
   value       = aws_ecs_cluster.this.name
 }
+
+output "pipeline_name" {
+  description = "Nombre del pipeline de CodePipeline."
+  value       = aws_codepipeline.this.name
+}
+
+output "codestar_connection_arn" {
+  description = "ARN de la conexión de GitHub; se autoriza una vez en la consola."
+  value       = aws_codestarconnections_connection.github.arn
+}
+
+output "codebuild_project" {
+  description = "Proyecto de CodeBuild que construye la imagen."
+  value       = aws_codebuild_project.app.name
+}

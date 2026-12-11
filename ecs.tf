@@ -115,11 +115,13 @@ resource "aws_ecs_service" "this" {
   desired_count   = var.desired_count
   launch_type     = "FARGATE"
 
-  platform_version                   = "LATEST"
-  deployment_minimum_healthy_percent = 100
-  deployment_maximum_percent         = 200
-  health_check_grace_period_seconds  = 60
-  enable_execute_command             = true
+  platform_version                  = "LATEST"
+  health_check_grace_period_seconds = 60
+  enable_execute_command            = true
+
+  deployment_controller {
+    type = "CODE_DEPLOY"
+  }
 
   network_configuration {
     subnets          = aws_subnet.app[*].id
@@ -133,12 +135,11 @@ resource "aws_ecs_service" "this" {
     container_port   = var.container_port
   }
 
-  deployment_circuit_breaker {
-    enable   = true
-    rollback = true
+  lifecycle {
+    ignore_changes = [task_definition, load_balancer, desired_count]
   }
 
-  depends_on = [aws_lb_listener.http, aws_iam_role_policy.ecs_execution_extra]
+  depends_on = [aws_lb_listener.http, aws_lb_listener.test, aws_iam_role_policy.ecs_execution_extra]
 }
 
 resource "aws_appautoscaling_target" "ecs" {

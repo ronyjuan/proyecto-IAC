@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - ECR_REGISTRY=$(echo "$ECR_REPO" | cut -d/ -f1)
+      - IMAGE_URI="$ECR_REPO:$CODEBUILD_RESOLVED_SOURCE_VERSION"
+      - echo "Imagen $IMAGE_URI"
+      - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+  build:
+    commands:
+      - docker build -t "$IMAGE_URI" .
+      - docker push "$IMAGE_URI"
+      - printf '{"ImageURI":"%s"}' "$IMAGE_URI" > imageDetail.json
+  post_build:
+    commands:
+      - sed -i "s|<EXECUTION_ROLE_ARN>|$EXECUTION_ROLE_ARN|g; s|<TASK_ROLE_ARN>|$TASK_ROLE_ARN|g; s|<LOG_GROUP>|$LOG_GROUP|g; s|<AWS_REGION>|$AWS_DEFAULT_REGION|g" taskdef.json
+
+artifacts:
+  files:
+    - imageDetail.json
+    - taskdef.json
+    - appspec.yaml
