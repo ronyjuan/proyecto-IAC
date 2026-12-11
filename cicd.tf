@@ -391,7 +391,7 @@ resource "aws_codepipeline" "this" {
       name            = "Deploy"
       category        = "Deploy"
       owner           = "AWS"
-      provider        = "CodeDeploy"
+      provider        = "CodeDeployToECS"
       version         = "1"
       input_artifacts = ["build"]
 
